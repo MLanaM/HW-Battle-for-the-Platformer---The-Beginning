@@ -11,7 +11,7 @@ public abstract class BaseMovement : MonoBehaviour
 
     protected float _direction;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         _animator = GetComponentInChildren<Animator>();
         _rigidbody = GetComponent<Rigidbody2D>();

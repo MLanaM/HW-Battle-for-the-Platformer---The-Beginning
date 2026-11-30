@@ -2,8 +2,16 @@ using UnityEngine;
 
 public class PlayerMovement : BaseMovement
 {
-    [SerializeField] private InputService _inputService;
-    [SerializeField] private Jump _jump;
+    private InputService _inputService;
+    private Jump _jump;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        _inputService = GetComponent<InputService>();
+        _jump = GetComponent<Jump>();
+    }
 
     public void UpdateMovementState()
     {

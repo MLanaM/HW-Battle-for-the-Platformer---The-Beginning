@@ -1,15 +1,16 @@
+using System;
 using UnityEngine;
 
 public class DrugCollector : MonoBehaviour
 {
-    [SerializeField] private PlayerHealth _health;
+    public event Action<int> DrugCollected;
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
         if (collider.TryGetComponent(out Drug drug))
         {
-            _health.GetHealing(drug.HealingPower);
-            Destroy(drug.gameObject);
+            DrugCollected?.Invoke(drug.Power);
+            drug.Collect();
         }
     }
 }

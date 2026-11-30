@@ -1,14 +1,15 @@
+using System;
 using UnityEngine;
 
 public class CoinCollector : MonoBehaviour
 {
-    [SerializeField] private Wallet _wallet;
+    public event Action<int> CoinCollected;
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
         if (collider.TryGetComponent(out Coin coin))
         {
-            _wallet.AddCoins(coin.Nominal);
+            CoinCollected?.Invoke(coin.Nominal);
             coin.Collect();
         }
     }

@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class Jump : MonoBehaviour
 {
-    [SerializeField] private GroundCheck _groundCheck;
-
+    private GroundCheck _groundCheck;
     private Rigidbody2D _rigidbody;
     private Animator _animator;
     private float _jumpForce = 8f;
@@ -15,13 +14,17 @@ public class Jump : MonoBehaviour
     {
         _animator = GetComponentInChildren<Animator>();
         _rigidbody = GetComponent<Rigidbody2D>();
+        _groundCheck = GetComponent<GroundCheck>();
     }
 
     public void TryToJump(bool isJumpInput)
     {
         bool isGrounded = _groundCheck.IsGrounded();
 
-        if (_isAlreadyJump && isGrounded && _rigidbody.linearVelocityY <= 0.1f)
+        if (!isGrounded)
+            return;
+
+        if (_isAlreadyJump && _rigidbody.linearVelocityY <= 0.1f)
         {
             _isAlreadyJump = false;
             ChangeAnimation();

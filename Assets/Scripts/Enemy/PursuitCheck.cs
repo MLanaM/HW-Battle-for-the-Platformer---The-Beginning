@@ -9,9 +9,9 @@ public class PursuitCheck : MonoBehaviour
     private Vector2 _attackRadius = new Vector2(2.5f, 1f);
     private float _angle = 0f;
 
-    public bool IsPursued(out Collider2D collider) =>
+    public bool TryFindTarget(out Collider2D collider) =>
         collider = Physics2D.OverlapBox(_pursuitCheck.position, _pursuitRadius, _angle, _pursuitLayer);
 
-    public bool IsAttacked() =>
+    public bool CanAttack() =>
         Physics2D.OverlapBox(_pursuitCheck.position, _attackRadius, _angle, _pursuitLayer);
 }
